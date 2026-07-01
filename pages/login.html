@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Flavours of Bharat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fcfbf7; }
+        .auth-split { min-height: 100vh; display: flex; }
+        .auth-image { 
+            flex: 1;
+            background: linear-gradient(rgba(255, 153, 51, 0.2), rgba(19, 136, 8, 0.2)), 
+                    url('https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+        .auth-form-container { 
+            flex: 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 2rem;
+            background: #fff;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            transition: all 0.3s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #FF9933;
+            box-shadow: 0 0 0 2px rgba(255,153,51,0.2);
+        }
+        h2 { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-split">
+        <div class="auth-image hidden md:block">
+            <div class="h-full w-full flex flex-col justify-end p-12 text-white bg-black/30">
+                <h1 class="text-4xl font-bold mb-4 font-[Playfair Display]">"Food is not just eating, it is an experience."</h1>
+                <p class="text-lg opacity-90 font-light">Join the community that celebrates the culinary soul of India.</p>
+            </div>
+        </div>
+
+        <div class="auth-form-container">
+            <div class="w-full max-w-md">
+                <div class="text-center mb-10">
+                    <a href="../index.html" class="inline-block mb-6">
+                        <div class="w-12 h-12 bg-[#FF9933] rounded-full flex items-center justify-center text-white font-bold text-2xl shadow-lg mx-auto">B</div>
+                    </a>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h2>
+                    <p class="text-gray-500">Log in to order your favorite regional delicacies.</p>
+                </div>
+
+                <form id="loginForm" class="space-y-6">
+                    <div class="input-group">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                        <input type="email" id="log-email" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="flex justify-between">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+                            <a href="#" class="text-xs text-[#FF9933] hover:underline">Forgot password?</a>
+                        </div>
+                        <input type="password" id="log-password" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="flex items-center">
+                        <input type="checkbox" id="remember" class="w-4 h-4 text-[#FF9933] border-gray-300 rounded focus:ring-[#FF9933]">
+                        <label for="remember" class="ml-2 text-sm text-gray-600">Remember me for 30 days</label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#FF9933] text-white py-3 rounded-xl font-bold shadow-lg hover:bg-[#e68a2e] transition-all transform hover:scale-[1.02]">
+                        Sign In
+                    </button>
+                </form>
+
+                <div class="mt-8 text-center">
+                    <p class="text-sm text-gray-600">
+                        New to the platform? 
+                        <a href="register.html" class="text-[#FF9933] font-bold hover:underline">Create an account</a>
+                    </p>
+                </div>
+
+                <div class="mt-10 pt-8 border-t border-gray-100 flex justify-center space-x-6">
+                    <button class="p-2 border border-gray-200 rounded-full hover:bg-gray-50 transition-colors">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5" alt="Google">
+                    </button>
+                    <button class="p-2 border border-gray-200 rounded-full hover:bg-gray-50 transition-colors">
+                        <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" class="w-5 h-5" alt="Facebook">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+
+    <script type="module">
+        import { supabase, showToast } from '../js/main.js';
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('log-email').value;
+            const password = document.getElementById('log-password').value;
+
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email: email,
+                password: password,
+            });
+
+            if (error) {
+                showToast("Invalid email or password.", "error");
+            } else {
+                showToast("Welcome Back!", "success");
+                setTimeout(() => { window.location.href = 'marketplace.html'; }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>

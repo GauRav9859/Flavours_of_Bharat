@@ -1,0 +1,222 @@
+/* FLAVOURS OF BHARAT - Master Stylesheet
+    Theme: Modern Heritage (Saffron, Green, Cream, Charcoal)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Primary Brand Colors */
+    --bharat-saffron: #FF9933;
+    --bharat-green: #138808;
+    --bharat-white: #FDFDFD;
+    --bharat-dark: #1a1a1a;
+    --bharat-cream: #fcfbf7;
+    
+    /* Semantic Colors */
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+    --border-light: rgba(0, 0, 0, 0.08);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1);
+    --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1);
+}
+
+/* 1. Global Resets & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bharat-cream);
+    color: var(--bharat-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, .brand-font {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+/* 2. Navigation Styling */
+.glass-nav {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.3s ease;
+}
+
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--bharat-saffron);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* 3. Hero Section */
+.hero-gradient {
+    position: relative;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), 
+                url('hero.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+}
+
+@media (max-width: 768px) {
+    .hero-gradient {
+        background-attachment: scroll;
+    }
+}
+
+/* 4. Dish Card Design */
+.dish-card {
+    background: white;
+    border: 1px solid var(--border-light);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+}
+
+.dish-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.dish-card img {
+    transition: transform 0.6s ease;
+}
+
+.dish-card:hover img {
+    transform: scale(1.08);
+}
+
+/* 5. Components & UI Elements */
+.badge-live {
+    background-color: #ef4444;
+    color: white;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.region-chip {
+    background: white;
+    color: var(--text-muted);
+    border: 1px solid var(--border-light);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.region-chip:hover {
+    border-color: var(--bharat-saffron);
+    color: var(--bharat-saffron);
+}
+
+.region-chip.active {
+    background: var(--bharat-saffron);
+    color: white;
+    border-color: var(--bharat-saffron);
+    box-shadow: 0 4px 12px rgba(255, 153, 51, 0.3);
+}
+
+/* 6. Buttons */
+.btn-bharat {
+    background: var(--bharat-saffron);
+    color: white;
+    box-shadow: 0 4px 14px rgba(255, 153, 51, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-bharat:hover {
+    background: #e68a2e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 153, 51, 0.5);
+}
+
+/* 7. Notifications (Toasts) */
+#notification-container {
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    background: white;
+    border-left: 4px solid var(--bharat-saffron);
+    box-shadow: var(--shadow-lg);
+    animation: slideInRight 0.5s ease-out forwards;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* 8. Form Elements (for Auth Pages) */
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border-light);
+    border-radius: 12px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--bharat-saffron);
+    box-shadow: 0 0 0 4px rgba(255, 153, 51, 0.1);
+}
+
+/* 9. Utility Classes */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: var(--bharat-cream);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #d1d1d1;
+    border-radius: 10px;
+    border: 2px solid var(--bharat-cream);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--bharat-saffron);
+}
+
+.text-gradient {
+    background: linear-gradient(to right, var(--bharat-saffron), #e67e22);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 10. Responsive Adjustments */
+@media (max-width: 640px) {
+    h1 { font-size: 2.5rem !important; }
+    .hero-gradient { height: 70vh !important; }
+}

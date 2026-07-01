@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Community | Flavours of Bharat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fcfbf7; }
+        .auth-split { min-height: 100vh; display: flex; flex-direction: row-reverse; }
+        .auth-image { 
+            flex: 1; 
+            background: linear-gradient(rgba(19, 136, 8, 0.2), rgba(255, 153, 51, 0.2)), 
+                        url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+        .auth-form-container { 
+            flex: 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 2rem;
+            background: #fff;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            transition: all 0.3s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #138808;
+            box-shadow: 0 0 0 2px rgba(19,136,8,0.2);
+        }
+        h2 { font-family: 'Playfair Display', serif; }
+        .role-card {
+            border: 2px solid #f3f4f6;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .role-card.active {
+            border-color: #138808;
+            background: #1388080a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-split">
+        <div class="auth-image hidden md:block">
+            <div class="h-full w-full flex flex-col justify-end p-12 text-white bg-black/40">
+                <h1 class="text-4xl font-bold mb-4">Start your culinary journey today.</h1>
+                <p class="text-lg opacity-90 font-light">Whether you're a food lover or a master chef, there's a place for you here.</p>
+            </div>
+        </div>
+
+        <div class="auth-form-container">
+            <div class="w-full max-w-lg">
+                <div class="text-center mb-8">
+                    <a href="../index.html" class="inline-block mb-4">
+                        <div class="w-12 h-12 bg-[#138808] rounded-full flex items-center justify-center text-white font-bold text-2xl shadow-lg mx-auto">B</div>
+                    </a>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Create Account</h2>
+                    <p class="text-gray-500">Join thousands of foodies across Bharat.</p>
+                </div>
+
+                <form id="registerForm" class="space-y-5">
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="role-card active p-4 rounded-xl text-center" onclick="selectRole(this)">
+                            <p class="font-bold text-sm">I'm a Foodie</p>
+                            <p class="text-[10px] text-gray-500 uppercase">Wants to Order</p>
+                        </div>
+                        <div class="role-card p-4 rounded-xl text-center" onclick="selectRole(this)">
+                            <p class="font-bold text-sm">I'm a Master</p>
+                            <p class="text-[10px] text-gray-500 uppercase">Wants to Sell</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">First Name</label>
+                            <input type="text" placeholder="Arjun" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Last Name</label>
+                            <input type="text" placeholder="Sharma" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                        <input type="email" id="reg-email" placeholder="arjun@email.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+                        <input type="password" id="reg-password" placeholder="Min. 8 characters" required>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" id="terms" class="mt-1 w-4 h-4 text-[#138808] border-gray-300 rounded focus:ring-[#138808]" required>
+                        <label for="terms" class="ml-2 text-sm text-gray-600">
+                            I agree to the <a href="#" class="text-[#138808] font-semibold hover:underline">Terms of Service</a> and <a href="#" class="text-[#138808] font-semibold hover:underline">Privacy Policy</a>.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#138808] text-white py-3 rounded-xl font-bold shadow-lg hover:bg-[#0e6606] transition-all transform hover:scale-[1.02]">
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">
+                        Already have an account? 
+                        <a href="login.html" class="text-[#138808] font-bold hover:underline">Log in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+
+    <script>
+        function selectRole(element) {
+            document.querySelectorAll('.role-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+    <script type="module">
+        import { supabase, showToast } from '../js/main.js';
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+
+            const { data, error } = await supabase.auth.signUp({
+                email: email,
+                password: password,
+            });
+
+            if (error) {
+                showToast(error.message, "error");
+            } else {
+                showToast("Account Created! Welcome to the community.", "success");
+                setTimeout(() => { window.location.href = 'marketplace.html'; }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>

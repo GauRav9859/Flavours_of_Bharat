@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dish Details | Flavours of Bharat</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #faf9f6;
+    }
+
+    h1, h2 {
+        font-family: 'Playfair Display', serif;
+    }
+
+    .glass {
+        background: rgba(255,255,255,0.7);
+        backdrop-filter: blur(12px);
+    }
+
+    .fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="glass sticky top-0 z-50 px-8 py-4 flex justify-between items-center border-b">
+
+    <a href="marketplace.html" class="flex items-center gap-2 font-medium hover:text-[#FF9933]">
+        ← Back
+    </a>
+
+    <span class="font-bold text-lg">
+        Flavours of <span class="text-[#FF9933]">Bharat</span>
+    </span>
+
+    <div class="flex items-center gap-5">
+        <a href="cart.html" class="relative text-xl">
+            🛒
+            <span id="cartCount"
+                class="absolute -top-2 -right-2 bg-green-600 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+                0
+            </span>
+        </a>
+    </div>
+
+</nav>
+
+<!-- ================= MAIN ================= -->
+<div class="max-w-6xl mx-auto px-6 py-12">
+
+    <!-- Dynamic Content -->
+    <div id="productContainer" class="fade-in">
+
+        <!-- Loading -->
+        <div class="text-center py-20 text-gray-400">
+            Loading heritage dish...
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="text-center text-gray-400 text-xs py-10">
+    © 2026 Flavours of Bharat — Taste the Soul of India
+</footer>
+
+<!-- Toast -->
+<div id="notification-container"></div>
+
+<!-- ================= SCRIPTS ================= -->
+<script type="module" src="../js/main.js"></script>
+<script type="module" src="../js/product.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+/**
+ * Marketplace Specific Styles - Flavours of Bharat
+ * Handles the dual-column layout, sidebar filters, and custom form controls.
+ */
+
+/* 1. Layout Structure */
+.sidebar {
+    height: calc(100vh - 100px);
+    position: sticky;
+    top: 100px;
+    overflow-y: auto;
+    padding-right: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: #e2e8f0 transparent;
+}
+
+/* Custom Scrollbar for Sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+/* 2. Filter Sections */
+.filter-section {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.5rem 0;
+}
+
+.filter-section:last-child {
+    border-bottom: none;
+}
+
+.filter-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #94a3b8;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+/* 3. Custom Form Controls */
+
+/* Range Slider */
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 5px;
+    outline: none;
+    margin: 15px 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #FF9933;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(255, 153, 51, 0.4);
+    transition: transform 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Custom Radio Buttons */
+input[type="radio"] {
+    accent-color: #FF9933;
+    width: 1.1rem;
+    height: 1.1rem;
+    cursor: pointer;
+}
+
+/* Filter Chips (Veg/Non-Veg) */
+.type-chip {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: white;
+    color: #64748b;
+}
+
+.type-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.type-chip.active {
+    background: #138808;
+    color: white;
+    border-color: #138808;
+    box-shadow: 0 4px 12px rgba(19, 136, 8, 0.3);
+}
+
+/* 4. Sorting & Controls */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1rem;
+    padding-right: 2rem !important;
+}
+
+/* 5. Marketplace Grid Refinements */
+#dishGrid {
+    min-height: 400px;
+    transition: opacity 0.3s ease;
+}
+
+/* 6. Responsive Fixes */
+@media (max-width: 768px) {
+    .sidebar {
+        height: auto;
+        position: relative;
+        top: 0;
+        margin-bottom: 2rem;
+        padding-right: 0;
+        display: none; /* Hidden by default on mobile, toggled via JS */
+    }
+    
+    .sidebar.mobile-show {
+        display: block;
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* 7. Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dish-card {
+    animation: fadeIn 0.5s ease-out forwards;
+}
